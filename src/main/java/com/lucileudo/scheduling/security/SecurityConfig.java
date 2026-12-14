@@ -21,6 +21,7 @@ import com.lucileudo.scheduling.user.UserRepository;
 @EnableWebSecurity
 public class SecurityConfig {
 
+	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
@@ -37,7 +38,7 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf.disable())
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/auth/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
+						.requestMatchers("/auth/**","/error", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
 						.permitAll().requestMatchers(HttpMethod.POST, "/services/**").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.PUT, "/services/**").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.DELETE, "/services/**").hasRole("ADMIN")
